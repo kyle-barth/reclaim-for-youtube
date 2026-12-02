@@ -166,3 +166,22 @@ def test_canary_audio_track_tags(yt):
             if m:
                 kinds.add(m.group(1))
     assert "original" in kinds, f"no acont=original among {len(ids)} tracks"
+
+
+def test_live_frame_thumbnails(yt):
+    """Frame thumbnails: real frames load from i.ytimg.com, and no original thumbnail is left."""
+    open_live(yt, SEARCH, settle=6)
+    info = yt.js(r"""
+      const frame = /^https:\/\/i\.ytimg\.com\/vi\/[A-Za-z0-9_-]{11}\/(hq720_1|hq1)\.jpg$/;
+      const thumb = /^https:\/\/i\.ytimg\.com\/vi(_webp)?\/[A-Za-z0-9_-]{11}\/(default|mqdefault|hqdefault|sddefault|maxresdefault|hq720)(_custom_\d+)?\.(jpg|webp)/;
+      const imgs = [...document.querySelectorAll('ytd-search img')];
+      const frames = imgs.filter(i => frame.test(i.getAttribute('src') || ''));
+      return {
+        frames: frames.length,
+        loaded: frames.filter(i => i.complete && i.naturalWidth > 0).length,
+        leftovers: imgs.filter(i => thumb.test(i.getAttribute('src') || '')
+          && i.getAttribute('data-rfy-thumb-step') !== 'failed').map(i => i.getAttribute('src').slice(0, 80)),
+      };
+    """)
+    assert info["loaded"] >= 3, info
+    assert info["leftovers"] == [], info

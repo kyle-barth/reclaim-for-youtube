@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Reclaim for YouTube",
   "short_name": "Reclaim",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Take YouTube back: Shorts only in the Shorts tab, a chronological subscriptions feed, and no ad-block nag popups.",
   "browser_specific_settings": {
     "gecko": {
@@ -36,7 +36,8 @@
         "src/content/features/watched.js",
         "src/content/features/audio.js",
         "src/content/features/nags.js",
-        "src/content/features/cleanlinks.js"
+        "src/content/features/cleanlinks.js",
+        "src/content/features/thumbnails.js"
       ]
     }
   ],

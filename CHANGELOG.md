@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 (2026-12-02)
+
+- **New: Frame thumbnails** (on by default, in the popup under Browsing). Video thumbnails are
+  replaced with a frame from the video itself, so you see the video, not the clickbait. It uses
+  the frame stills YouTube generates on its own image server: `hq720_1.jpg` for HD videos, then
+  `hq1.jpg` (about a quarter of the way in). If neither exists, the original thumbnail comes back.
+  Frames at an exact time such as 30s need a per-video signature that feed pages don't carry, so
+  frame 1 is the earliest one available without extra requests.
+  - Also covers YouTube's A/B-test thumbnail variants (`hqdefault_custom_N`).
+  - Shorts art, live thumbnails, chapter frames, avatars, ads and the player are never touched.
+  - Swaps happen before the original is painted, survive lazy loading and recycled tiles, and stop
+    if YouTube keeps putting its thumbnail back. Switching the setting off restores the exact
+    original image.
+- Tests: the fixture suite now runs fully offline, because outside requests are refused by the
+  local fixture server. 15 new tests cover the frame fallback chain, and a live test confirms real
+  frames load.
+
 ## 1.0.2 (2026-11-19)
 
 - **Fixed: the "Experiencing interruptions?" popup is hidden again.** YouTube now shows it as a

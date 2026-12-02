@@ -21,6 +21,7 @@
     watchedVideos: { type: 'enum', values: ['show', 'dim', 'hide'], default: 'dim' },
     searchResultsOnly: { type: 'boolean', default: true },
     quietGuide: { type: 'boolean', default: true },
+    frameThumbnails: { type: 'boolean', default: true },
     nagScrubber: { type: 'boolean', default: true },
 
     // Watching

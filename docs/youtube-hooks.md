@@ -37,3 +37,11 @@
 - Correction, same day: `yt-ephemeral-actions` is only the screen-reader copy. The **visible** popup is a snackbar:
   `ytd-app > snackbar-container > div.ytSnackbarContainerSnackbarContainer(.ytSnackbarContainerOpened) > snackbar-view-model > … >
   span.ytAttributedStringHost[role=text]` "Experiencing interruptions?". The snackbar host is reused for other messages.
+
+## Thumbnails (probed 2026-12-02)
+- Thumbnails are `img.ytCoreImageHost` (object-fit: cover, no srcset) in `yt-thumbnail-view-model` / `ytd-thumbnail yt-image`;
+  `src` is often set lazily on an existing img. Patterns: `i.ytimg.com/vi/<id>/{hq720,hqdefault,mqdefault,...}.jpg?sqp=…&rs=…`,
+  A/B variants `hqdefault_custom_N.jpg`, Shorts `oar2.jpg`/`oardefault.jpg` (also under `/eb/vi/`), chapter frames `hqdefault_<n>.jpg`.
+- Auto-generated frames (unsigned, public): `hq1/2/3.jpg` 480x360 (all videos, ~25/50/75%), `mq1.jpg` 320x180,
+  `hq720_1.jpg`/`maxres1.jpg` 1280x720 (HD only). Missing frames return a real 404. Timestamped frames (`hqdefault_<ms>.jpg`)
+  require YouTube's signature and 404 without it.

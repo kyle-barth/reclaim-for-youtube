@@ -5,7 +5,8 @@ your subscriptions are a plain chronological list again, the ad-block nag popup 
 handful of other manipulative patterns are switched off, each one a toggle you control.
 
 **Private by construction:** no servers, no analytics, no remote code, no network requests of
-its own. Settings live in your browser (`browser.storage.local`) and nothing leaves it.
+its own. Settings live in your browser (`browser.storage.local`) and nothing leaves it. (Frame thumbnails only points images at other files on YouTube's own image
+server, `i.ytimg.com`, which the page loads thumbnails from anyway.)
 
 > Not affiliated with or endorsed by YouTube or Google.
 
@@ -25,6 +26,7 @@ its own. Settings live in your browser (`browser.storage.local`) and nothing lea
 | **Autoplay off** | On | Switches YouTube's own Autoplay switch off on each video. Turn it back on in the player and that choice is respected for the tab. Playlists are never affected. *This flips YouTube's own setting, which may sync to your account.* |
 | **Clear player** | On | Two parts. *YouTube's suggestions* removes the end-of-video wall, the pause "More videos" and the fullscreen grid. *Creator overlays* removes end-screen tiles, info cards and the watermark. The autoplay countdown, paid-promotion disclosures, captions and player controls are never hidden. |
 | **No hover previews** | On | Thumbnails stay still until you click. Inline previews and animated thumbnails are stopped. |
+| **Frame thumbnails** | On | Shows a still from the video instead of its thumbnail, so you see the video, not the clickbait. It's a frame YouTube itself generates about a quarter of the way in (HD where available). If no frame exists, the original thumbnail stays. Shorts art, live streams and ads are left alone. |
 | **Original audio** | On | If YouTube picks an AI auto-dub, it switches back to the creator's original audio, once per video. Creator-made dubs and your own choice in the player are respected. |
 | **Clean links** | On | Links you copy or share carry only the video, not YouTube's `si=` / `pp=` tracking parameters (`pp=` encodes what you searched for). |
 

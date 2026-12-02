@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumbnails - YouTube (fixture)</title>
+<link rel="stylesheet" href="/static/fixture.css">
+<script src="/static/fixture.js"></script>
+<script>
+  // Record every src each [data-test] image takes (reconstructed from attribute oldValues, so
+  // swaps that happen before this observer's callback still show up in order).
+  window.__log = {};
+  new MutationObserver((records) => {
+    const per = new Map();
+    for (const r of records) {
+      if (r.type !== 'attributes' || r.attributeName !== 'src' || !r.target.dataset.test) continue;
+      if (!per.has(r.target)) per.set(r.target, []);
+      per.get(r.target).push(r.oldValue);
+    }
+    for (const [el, olds] of per) {
+      const log = window.__log[el.dataset.test] || (window.__log[el.dataset.test] = []);
+      for (const o of olds) if (o !== null && log[log.length - 1] !== o) log.push(o);
+      log.push(el.getAttribute('src'));
+    }
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ['src'], attributeOldValue: true });
+</script>
+<style> img { width: 160px; height: 90px; object-fit: cover; display: inline-block; } </style>
+</head>
+<body>
+<ytd-app>
+  <ytd-page-manager>
+    <ytd-browse page-subtype="home">
+      <ytd-rich-grid-renderer><div id="contents">
+        <ytd-rich-item-renderer><yt-thumbnail-view-model><img data-test="t-hd" alt="" src="https://i.ytimg.com/vi/AAAAAAAAAA1/hq720.jpg?sqp=-oaymwEc&amp;rs=AOn4CLB"></yt-thumbnail-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-thumbnail-view-model><img data-test="t-sd" alt="" src="https://i.ytimg.com/vi/BBBBBBBBBB2/hqdefault.jpg?sqp=-oaymwEc&amp;rs=AOn4CLC"></yt-thumbnail-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-thumbnail-view-model><img data-test="t-custom" alt="" src="https://i.ytimg.com/vi/CCCCCCCCCC3/hqdefault_custom_2.jpg?sqp=CIzU&amp;rs=AOn4CLD"></yt-thumbnail-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><ytd-thumbnail><yt-image><img data-test="t-webp" alt="" src="https://i.ytimg.com/vi_webp/DDDDDDDDDD4/mqdefault.webp"></yt-image></ytd-thumbnail></ytd-rich-item-renderer>
+        <!-- never touched -->
+        <ytd-rich-item-renderer><img data-test="t-shorts" alt="" src="https://i.ytimg.com/vi/EEEEEEEEEE5/oar2.jpg?sqp=x"></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><img data-test="t-live" alt="" src="https://i.ytimg.com/vi/FFFFFFFFFF6/hqdefault_live.jpg"></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><img data-test="t-chapter" alt="" src="https://i.ytimg.com/vi/GGGGGGGGGG7/hqdefault_10266.jpg?sqp=x"></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><img data-test="t-avatar" alt="" src="https://yt3.ggpht.com/abcdefg=s68-c-k-c0x00ffffff-no-rj"></ytd-rich-item-renderer>
+        <!-- lazy: src arrives later -->
+        <ytd-rich-item-renderer><yt-thumbnail-view-model><img data-test="t-lazy" alt=""></yt-thumbnail-view-model></ytd-rich-item-renderer>
+        <!-- YouTube fighting back: puts its thumbnail back every time it changes -->
+        <ytd-rich-item-renderer><yt-thumbnail-view-model><img data-test="t-fight" alt="" src="https://i.ytimg.com/vi/HHHHHHHHHH8/hqdefault.jpg"></yt-thumbnail-view-model></ytd-rich-item-renderer>
+      </div></ytd-rich-grid-renderer>
+    </ytd-browse>
+  </ytd-page-manager>
+  <ytd-player><div id="movie_player"><img data-test="t-player" alt="" src="https://i.ytimg.com/vi/IIIIIIIIII9/hqdefault.jpg"></div></ytd-player>
+  <!-- far below the fold with loading=lazy: never fetched, so a swapped frame stays put -->
+  <div style="margin-top: 8000px"><yt-thumbnail-view-model><img data-test="t-offscreen" loading="lazy" alt="" src="https://i.ytimg.com/vi/JJJJJJJJJJ0/hq720.jpg?sqp=z"></yt-thumbnail-view-model></div>
+</ytd-app>
+<script>
+  (function () {
+    const fight = document.querySelector('[data-test="t-fight"]');
+    const original = fight.getAttribute('src');
+    window.__fightResets = 0;
+    new MutationObserver(() => {
+      if (fight.getAttribute('src') !== original && window.__fightResets < 50) {
+        window.__fightResets++;
+        fight.setAttribute('src', original);
+      }
+    }).observe(fight, { attributes: true, attributeFilter: ['src'] });
+  })();
+</script>
+</body>
+</html>

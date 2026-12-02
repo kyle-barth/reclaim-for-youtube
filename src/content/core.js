@@ -190,12 +190,13 @@
 
   // One observer for the whole add-on. Features that must act before the next paint get the
   // records synchronously (mutations hook); everything else runs in the throttled scan.
-  // aria-hidden is watched because YouTube reuses popups and only flips that attribute.
+  // aria-hidden is watched because YouTube reuses popups and only flips that attribute;
+  // src because thumbnails are lazy-loaded by setting it on an existing <img>.
   const observer = new MutationObserver((records) => {
     if (state.ready && state.settings.enabled) {
       for (const f of features) if (typeof f.mutations === 'function') safely(f, 'mutations', records, state);
     }
     if (records.some((r) => r.type === 'childList')) scheduleScan();
   });
-  observer.observe(ROOT, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-hidden'] });
+  observer.observe(ROOT, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-hidden', 'src'] });
 })();

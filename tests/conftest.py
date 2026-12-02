@@ -67,7 +67,7 @@ def build_addon(dest: Path, *, allow_localhost: bool) -> Path:
     return dest
 
 
-def make_driver(addon_dir: Path, profile: str | None = None) -> webdriver.Firefox:
+def make_driver(addon_dir: Path, profile: str | None = None, block_outside_via: int | None = None) -> webdriver.Firefox:
     opts = Options()
     if profile:
         opts.profile = profile  # Selenium copies it; the original is never modified
@@ -78,6 +78,15 @@ def make_driver(addon_dir: Path, profile: str | None = None) -> webdriver.Firefo
         opts.add_argument("-headless")
     opts.set_preference("extensions.webextensions.uuids", json.dumps({ADDON_ID: ADDON_UUID}))
     opts.set_preference("intl.accept_languages", "en-US, en")
+    if block_outside_via:
+        # Fixture runs need no internet. Everything but localhost goes through the local fixture
+        # server as a "proxy", which refuses at once (501), so outside requests (e.g. thumbnail
+        # frames on i.ytimg.com) fail fast and deterministically. (A closed port is slow on Windows.)
+        for scheme in ("http", "ssl"):
+            opts.set_preference(f"network.proxy.{scheme}", "127.0.0.1")
+            opts.set_preference(f"network.proxy.{scheme}_port", block_outside_via)
+        opts.set_preference("network.proxy.type", 1)
+        opts.set_preference("network.proxy.no_proxies_on", "localhost, 127.0.0.1")
     # Allow programmatic play() so the hover-preview test isn't vacuous (blocked play never fires).
     opts.set_preference("media.autoplay.default", 0)
     opts.set_preference("media.autoplay.blocking_policy", 0)
@@ -223,7 +232,7 @@ def fixture_base():
 @pytest.fixture(scope="session")
 def _fixture_browser(tmp_path_factory, fixture_base):
     addon = build_addon(tmp_path_factory.mktemp("addon-test") / "addon", allow_localhost=True)
-    driver = make_driver(addon)
+    driver = make_driver(addon, block_outside_via=int(fixture_base.rsplit(':', 1)[1]))
     yield Browser(driver, fixture_base)
     driver.quit()
 
