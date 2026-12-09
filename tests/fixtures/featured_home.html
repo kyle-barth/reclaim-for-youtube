@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Featured sections - YouTube (fixture)</title>
+<link rel="stylesheet" href="/static/fixture.css">
+<style> ytd-rich-section-renderer, ytd-rich-item-renderer, yt-lockup-view-model { display: block; min-height: 12px; } </style>
+<script src="/static/fixture.js"></script>
+</head>
+<body>
+<!--
+  Home with the sections YouTube injects, mirroring markup captured on a signed-in account
+  (2026-12-09): the "Get more from memberships" brand shelf and a lone "YouTube featured" tile.
+  ?subtype= swaps the browse page-subtype so the same grid can stand in for other pages.
+-->
+<ytd-app>
+  <div id="content">
+    <ytd-page-manager id="page-manager">
+      <ytd-browse page-subtype="home">
+        <ytd-two-column-browse-results-renderer page-subtype="home">
+          <div id="primary">
+            <ytd-rich-grid-renderer data-test="grid">
+              <div id="contents">
+                <ytd-rich-item-renderer data-test="video">
+                  <div id="content"><yt-lockup-view-model class="lockup"><a href="/watch?v=aaaaaaaaaa1">A normal video</a></yt-lockup-view-model></div>
+                </ytd-rich-item-renderer>
+
+                <!-- Captured: memberships promo -->
+                <ytd-rich-section-renderer page-subtype="home" data-test="brand-shelf">
+                  <div id="content">
+                    <ytd-brand-video-shelf-renderer>
+                      <div id="dismissible"><div id="content-wrapper"><div id="shelf-header-container"><div id="top-level-header-container"><div id="section-header-container">
+                        <yt-section-header-view-model class="ytSectionHeaderViewModelHost">
+                          <yt-shelf-header-layout class="ytShelfHeaderLayoutHost">
+                            <div class="ytShelfHeaderLayoutHeaderRow"><div class="ytShelfHeaderLayoutLabelContainer">
+                              <div class="ytShelfHeaderLayoutTitleRow"><h2 class="ytShelfHeaderLayoutTitle"><span class="ytAttributedStringHost"><span>Get more from memberships</span></span></h2></div>
+                              <div class="ytShelfHeaderLayoutSublabel"><span><yt-badge-view-model class="ytBadgeViewModelHost ytSectionHeaderViewModelBadges"><badge-shape class="ytBadgeShapeHost ytBadgeShapePromoted"><div class="ytBadgeShapeText">YouTube featured</div></badge-shape></yt-badge-view-model></span></div>
+                            </div></div>
+                          </yt-shelf-header-layout>
+                        </yt-section-header-view-model>
+                      </div></div></div>
+                      <a href="/paid_memberships">Explore now</a>
+                      <ytd-rich-item-renderer><yt-lockup-view-model><a href="/watch?v=mmmmmmmmmm1">Members-only video</a></yt-lockup-view-model></ytd-rich-item-renderer>
+                      <button>Show more</button>
+                      </div></div>
+                    </ytd-brand-video-shelf-renderer>
+                  </div>
+                </ytd-rich-section-renderer>
+
+                <!-- Captured: a lone tile badged "YouTube featured" -->
+                <ytd-rich-item-renderer data-test="featured-tile">
+                  <div id="content">
+                    <yt-lockup-view-model class="ytd-rich-item-renderer lockup">
+                      <div class="ytLockupViewModelHost"><div class="ytLockupViewModelMetadata">
+                        <yt-lockup-metadata-view-model class="ytLockupMetadataViewModelHost"><div class="ytLockupMetadataViewModelTextContainer"><div class="ytLockupMetadataViewModelMetadata">
+                          <a href="/watch?v=ffffffffff1">A featured video</a>
+                          <yt-content-metadata-view-model class="ytContentMetadataViewModelHost"><div class="ytContentMetadataViewModelMetadataRow"><div class="ytContentMetadataViewModelBadge">
+                            <yt-badge-view-model class="ytBadgeViewModelHost"><badge-shape class="ytBadgeShapeHost ytBadgeShapePromoted"><div class="ytBadgeShapeText">YouTube featured</div></badge-shape></yt-badge-view-model>
+                          </div></div></yt-content-metadata-view-model>
+                        </div></div></yt-lockup-metadata-view-model>
+                      </div></div>
+                    </yt-lockup-view-model>
+                  </div>
+                </ytd-rich-item-renderer>
+
+                <!-- A tile with an ordinary badge ("New") stays. -->
+                <ytd-rich-item-renderer data-test="badged-video">
+                  <div id="content"><yt-lockup-view-model><a href="/watch?v=nnnnnnnnnn1">A new video</a>
+                    <yt-badge-view-model class="ytBadgeViewModelHost"><badge-shape class="ytBadgeShapeHost ytBadgeShapeDefault"><div class="ytBadgeShapeText">New</div></badge-shape></yt-badge-view-model>
+                  </yt-lockup-view-model></div>
+                </ytd-rich-item-renderer>
+
+                <ytd-rich-section-renderer data-test="games-shelf">
+                  <div id="content"><ytd-rich-shelf-renderer>
+                    <span id="title">YouTube Playables</span>
+                    <ytd-rich-item-renderer><ytd-mini-game-card-view-model><a href="/playables/UgkxGame0001">A game</a></ytd-mini-game-card-view-model></ytd-rich-item-renderer>
+                  </ytd-rich-shelf-renderer></div>
+                </ytd-rich-section-renderer>
+
+                <ytd-rich-section-renderer data-test="news-shelf">
+                  <div id="content"><ytd-rich-shelf-renderer><span id="title">Breaking news</span>
+                    <ytd-rich-item-renderer><yt-lockup-view-model><a href="/watch?v=wwwwwwwwww1">News video</a></yt-lockup-view-model></ytd-rich-item-renderer>
+                  </ytd-rich-shelf-renderer></div>
+                </ytd-rich-section-renderer>
+
+                <ytd-rich-section-renderer data-test="shorts-shelf">
+                  <div id="content"><ytd-rich-shelf-renderer is-shorts=""><span id="title">Shorts</span>
+                    <ytd-rich-item-renderer><ytm-shorts-lockup-view-model-v2><ytm-shorts-lockup-view-model><a href="/shorts/bbbbbbbbbb1">A short</a></ytm-shorts-lockup-view-model></ytm-shorts-lockup-view-model-v2></ytd-rich-item-renderer>
+                  </ytd-rich-shelf-renderer></div>
+                </ytd-rich-section-renderer>
+
+                <ytd-rich-section-renderer data-test="nudge-section">
+                  <div id="content"><ytd-feed-nudge-renderer>Your YouTube history is off</ytd-feed-nudge-renderer></div>
+                </ytd-rich-section-renderer>
+
+                <ytd-rich-item-renderer data-test="game-tile">
+                  <div id="content"><yt-lockup-view-model><a href="/playables/UgkxGame0002">A game tile</a></yt-lockup-view-model></div>
+                </ytd-rich-item-renderer>
+
+                <ytd-rich-item-renderer data-test="video-2">
+                  <div id="content"><yt-lockup-view-model><a href="/watch?v=aaaaaaaaaa2">Another video</a></yt-lockup-view-model></div>
+                </ytd-rich-item-renderer>
+              </div>
+            </ytd-rich-grid-renderer>
+          </div>
+        </ytd-two-column-browse-results-renderer>
+      </ytd-browse>
+    </ytd-page-manager>
+
+    <!-- Up next column (scoped separately from the browse page). -->
+    <ytd-watch-next-secondary-results-renderer data-test="related">
+      <div id="items">
+        <yt-lockup-view-model data-test="related-video"><a href="/watch?v=rrrrrrrrrr1">Related video</a></yt-lockup-view-model>
+        <yt-lockup-view-model data-test="related-featured"><a href="/watch?v=rrrrrrrrrr2">Featured in Up next</a>
+          <yt-badge-view-model class="ytBadgeViewModelHost"><badge-shape class="ytBadgeShapeHost ytBadgeShapePromoted"><div class="ytBadgeShapeText">YouTube featured</div></badge-shape></yt-badge-view-model>
+        </yt-lockup-view-model>
+      </div>
+    </ytd-watch-next-secondary-results-renderer>
+  </div>
+</ytd-app>
+<script>
+  (function () {
+    const subtype = new URLSearchParams(location.search).get('subtype');
+    if (subtype) for (const el of document.querySelectorAll('[page-subtype]')) el.setAttribute('page-subtype', subtype);
+  })();
+</script>
+</body>
+</html>

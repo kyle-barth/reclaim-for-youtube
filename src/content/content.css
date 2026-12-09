@@ -134,12 +134,9 @@ html[data-rfy][data-rfy-no-hover-previews] :is(ytd-video-preview, ytd-moving-thu
    YouTube never loads the next batch (verified live on Up next, 2026-11-19). Scoped by
    page-subtype so Subscriptions, channel pages and search keep loading normally. */
 
-/* Home: ends after the first page (and drops the injected shelves, as on Subscriptions;
-   Shorts shelves are left to the Shorts setting). */
-html[data-rfy][data-rfy-home-page="finite"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer :is(
-  ytd-continuation-item-renderer,
-  ytd-rich-section-renderer:not(:has(ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2))
-) {
+/* Home: ends after the first page. (The sections YouTube injects are "Featured sections",
+   below, in every Home mode.) */
+html[data-rfy][data-rfy-home-page="finite"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer ytd-continuation-item-renderer {
   display: none !important;
 }
 
@@ -148,6 +145,24 @@ html[data-rfy]:is([data-rfy-home-page="search"], [data-rfy-home-page="subscripti
   ytd-rich-grid-renderer,
   ytd-feed-filter-chip-bar-renderer
 ) {
+  display: none !important;
+}
+
+/* Featured sections – the shelves YouTube slips between Home videos ("Get more from
+   memberships", Playables/games, news, posts…), in every Home mode. Two exceptions, by
+   ownership: Shorts shelves follow the Shorts setting, and the history-off nudge is Nag
+   scrubber's. Subscriptions loses all its sections under its own setting (core 3). */
+html[data-rfy][data-rfy-hide-featured-sections] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer
+  ytd-rich-section-renderer:not(:has(ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytd-feed-nudge-renderer)),
+/* YouTube's own brand shelves (the memberships promo), wherever they turn up. */
+html[data-rfy][data-rfy-hide-featured-sections] ytd-rich-section-renderer:has(ytd-brand-video-shelf-renderer, ytd-brand-video-singleton-renderer),
+html[data-rfy][data-rfy-hide-featured-sections] :is(ytd-brand-video-shelf-renderer, ytd-brand-video-singleton-renderer),
+/* Single tiles in the feeds: anything badged "YouTube featured" (a promoted-style badge, so
+   every UI language matches), and Playables games. Not on search or channel pages, where the
+   user asked for what is shown. */
+html[data-rfy][data-rfy-hide-featured-sections]
+  :is(ytd-browse[page-subtype="home"], ytd-browse[page-subtype="subscriptions"], ytd-watch-next-secondary-results-renderer)
+  :is(ytd-rich-item-renderer, yt-lockup-view-model):has(badge-shape.ytBadgeShapePromoted, a[href^="/playables"], ytd-mini-game-card-view-model) {
   display: none !important;
 }
 

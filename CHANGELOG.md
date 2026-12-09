@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 (2026-12-09)
+
+- **New: Hide featured sections on Home** (on by default, in the popup under Browsing). The shelves
+  YouTube slips between your Home videos, such as "Get more from memberships", Playables games, news
+  and posts, are removed in every Home mode, including *YouTube default*. Single tiles badged "YouTube
+  featured" go too, on Home, Subscriptions and Up next. Hooks are tag names and a badge style, so
+  every UI language matches.
+  - Shorts shelves still follow the Shorts setting, and the "history is off" nudge still follows
+    *Hide promo pop-ups and banners*.
+  - Search and channel pages are left alone, apart from YouTube's own brand shelf.
+- *First page only* on Home now only stops endless scrolling. Removing the injected sections moved to
+  the new setting, so the two can be combined freely.
+- Tests: a fixture built from markup captured on a signed-in account, 7 new fixture tests and a
+  signed-in check.
+
 ## 1.1.0 (2026-12-02)
 
 - **New: Frame thumbnails** (on by default, in the popup under Browsing). Video thumbnails are

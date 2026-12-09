@@ -24,6 +24,11 @@
 
 ## Home (/)
 - Signed-out with history off: `ytd-rich-grid-renderer #contents > ytd-rich-section-renderer > ytd-feed-nudge-renderer` ("Your YouTube history is off").
+- Signed in (captured 2026-12-09): the "Get more from memberships" promo is
+  `ytd-rich-grid-renderer #contents > ytd-rich-section-renderer[page-subtype=home] > #content > ytd-brand-video-shelf-renderer`,
+  its header a `yt-section-header-view-model` with a `badge-shape.ytBadgeShapePromoted` "YouTube featured" badge.
+- Lone promoted tiles: `ytd-rich-item-renderer > #content > yt-lockup-view-model` whose metadata row holds
+  `yt-badge-view-model > badge-shape.ytBadgeShapePromoted` ("YouTube featured"). Ordinary badges use other styles.
 
 ## "Experiencing interruptions?" popup (from community filter lists)
 - Toast: `tp-yt-paper-toast#toast` containing `yt-button-renderer#action-button a[href*="blocker"]`. Bottom-left. Reused toast element.

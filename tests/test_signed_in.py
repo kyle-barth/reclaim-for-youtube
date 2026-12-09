@@ -71,6 +71,27 @@ def test_home_finite(me):
     assert me.js("return document.querySelectorAll(arguments[0]).length", sel) == first, "home kept loading"
 
 
+def test_home_has_no_featured_sections(me):
+    # In YouTube's own infinite Home too: only Shorts shelves (Shorts setting) and the
+    # history-off nudge (Nag scrubber) are other settings' business.
+    me.set_settings(homePage="default", shorts="show", nagScrubber=False)
+    open_page(me, "/")
+    for _ in range(3):
+        me.js("window.scrollTo(0, document.documentElement.scrollHeight)")
+        time.sleep(1.5)
+    visible = me.js("""
+      return [...document.querySelectorAll('ytd-browse[page-subtype="home"] ytd-rich-section-renderer')]
+        .filter(e => e.checkVisibility() && !e.querySelector('ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytd-feed-nudge-renderer'))
+        .map(e => (e.querySelector('#content > *') || e).tagName.toLowerCase());
+    """)
+    assert visible == [], f"featured sections still shown: {visible}"
+    featured = me.js("""
+      return [...document.querySelectorAll('ytd-browse[page-subtype="home"] ytd-rich-item-renderer')]
+        .filter(e => e.checkVisibility() && e.querySelector('badge-shape.ytBadgeShapePromoted')).length;
+    """)
+    assert featured == 0, "'YouTube featured' tiles still shown"
+
+
 def test_watched_progress_bars_parse(me):
     me.set_settings(enabled=False)
     open_page(me, "/feed/history")

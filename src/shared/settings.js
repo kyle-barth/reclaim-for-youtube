@@ -17,6 +17,7 @@
 
     // Feeds & navigation
     homePage: { type: 'enum', values: ['default', 'finite', 'search', 'subscriptions'], default: 'finite' },
+    hideFeaturedSections: { type: 'boolean', default: true },
     upNext: { type: 'enum', values: ['default', 'finite', 'hidden'], default: 'finite' },
     watchedVideos: { type: 'enum', values: ['show', 'dim', 'hide'], default: 'dim' },
     searchResultsOnly: { type: 'boolean', default: true },

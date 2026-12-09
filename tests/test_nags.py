@@ -47,7 +47,7 @@ def t(name: str) -> str:
 
 def isolate(browser, **extra):
     """Switch off the features that also hide home/subscriptions sections, so only ours acts."""
-    browser.set_settings(homePage="default", subscriptionsChronological=False, **extra)
+    browser.set_settings(homePage="default", hideFeaturedSections=False, subscriptionsChronological=False, **extra)
 
 
 def probe(browser, name: str) -> tuple[int, int]:
