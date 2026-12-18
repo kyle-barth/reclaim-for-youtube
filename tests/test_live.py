@@ -117,7 +117,8 @@ def test_canary_watch_and_guide_hooks(yt):
     more = [s for s in sections if any(h.startswith("https://music.youtube.com") for h in s)]
     assert len(explore) == 1, "Quiet guide: Explore key matches exactly one section"
     assert len(more) == 1, "Quiet guide: More-from-YouTube key matches exactly one section"
-    assert not any("/feed/subscriptions" in s for s in explore + more), "never the main section"
+    # Either layout is fine: classic (own sections, hidden whole) or merged into the main section
+    # (entries hidden one by one). test_live_quiet_guide checks the menu itself survives.
 
 
 def test_live_autoplay_switched_off(yt):
@@ -141,12 +142,12 @@ def test_live_up_next_finite_behaviour(yt):
 def test_live_quiet_guide(yt):
     open_live(yt, SEARCH)
     hidden = yt.js("""
-      return [...document.querySelectorAll('ytd-guide-section-renderer')]
-        .filter(s => s.querySelector('a#endpoint[href^="/feed/storefront"], a#endpoint[href^="https://music.youtube.com"]'))
-        .map(s => s.checkVisibility());
+      return [...document.querySelectorAll('ytd-guide-entry-renderer:has(> a#endpoint:is([href^="/feed/storefront"], [href^="https://music.youtube.com"]))')]
+        .map(e => e.checkVisibility());
     """)
     assert hidden and not any(hidden)
-    assert yt.all_visible('ytd-guide-entry-renderer:has(> a#endpoint[href="/feed/subscriptions"])')
+    for href in ["/", "/feed/subscriptions"]:
+        assert yt.all_visible(f'ytd-guide-entry-renderer:has(> a#endpoint[href="{href}"])'), href
 
 
 def test_canary_audio_track_tags(yt):
