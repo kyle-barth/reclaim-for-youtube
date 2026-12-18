@@ -253,6 +253,27 @@ def test_quiet_guide_off(browser):
         assert browser.all_visible(t(name)), name
 
 
+MERGED_HIDDEN = ["premium", "yt-music", "kids", "movies", "explore-music", "explore-live", "gaming", "podcasts", "playables"]
+
+
+def test_quiet_guide_merged_layout(browser):
+    """December 2026 guide: Explore and More-from-YouTube live in a "More" group inside the main
+    section. Only their entries go; the main section, and so the whole menu, stays."""
+    browser.open("/?fx=guide_merged")
+    for name in MERGED_HIDDEN:
+        assert not browser.any_visible(t(name)), name
+    for name in ["sec-main", "home", "shorts", "subs", "more-group", "more", "labs", "memberships",
+                 "sec-subscriptions", "sub-music-topic", "footer"]:
+        assert browser.all_visible(t(name)), name
+
+
+def test_quiet_guide_merged_layout_off(browser):
+    browser.set_settings(quietGuide=False)
+    browser.open("/?fx=guide_merged")
+    for name in MERGED_HIDDEN:
+        assert browser.all_visible(t(name)), name
+
+
 # ---- Watched videos ---------------------------------------------------------------------------
 
 def opacity(b, name: str) -> float:

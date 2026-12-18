@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.1 (2026-12-18)
+
+- **Fixed: the whole left menu disappeared with Quiet guide on.** YouTube's December guide no longer
+  gives Explore and "More from YouTube" sections of their own: it folds them into a "More" group
+  inside the main section, next to Home and Subscriptions, so hiding "the section with the Explore
+  links" hid the entire menu. Quiet guide now hides those entries one by one in the new layout
+  (Premium, YouTube Music, YouTube Kids, Movies & TV, Gaming, Podcasts, Playables, and the Music and
+  Live topic channels inside that group). Home, Shorts, Subscriptions, YouTube Labs and Memberships
+  stay. The classic layout is handled as before.
+  - A section holding Home, Subscriptions, You or History is never hidden whole any more, so if
+    YouTube merges sections again only the listed entries can go, never the menu.
+- Tests: a fixture of the merged guide, captured from the live site, and 2 new fixture tests. The
+  live canaries accept either layout and check that Home and Subscriptions stay visible.
+
 ## 1.2.0 (2026-12-09)
 
 - **New: Hide featured sections on Home** (on by default, in the popup under Browsing). The shelves

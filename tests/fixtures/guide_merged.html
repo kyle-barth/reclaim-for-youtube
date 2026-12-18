@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guide, merged layout - YouTube (fixture)</title>
+<link rel="stylesheet" href="/static/fixture.css">
+<script src="/static/fixture.js"></script>
+</head>
+<body>
+<!-- December 2026 guide: one section. Explore and "More from YouTube" are folded into a
+     collapsible "More" group inside it (markup captured from the live site, trimmed). -->
+<ytd-app>
+  <tp-yt-app-drawer>
+    <ytd-guide-renderer>
+      <div id="sections">
+        <ytd-guide-section-renderer data-test="sec-main">
+          <h3 hidden><yt-formatted-string id="guide-section-title"></yt-formatted-string></h3>
+          <div id="items">
+            <ytd-guide-entry-renderer data-test="home"><a id="endpoint" href="/" title="Home">Home</a></ytd-guide-entry-renderer>
+            <ytd-guide-entry-renderer data-test="shorts"><a id="endpoint" title="Shorts">Shorts</a></ytd-guide-entry-renderer>
+            <ytd-guide-entry-renderer data-test="subs"><a id="endpoint" href="/feed/subscriptions" title="Subscriptions">Subscriptions</a></ytd-guide-entry-renderer>
+            <ytd-guide-collapsible-section-entry-renderer data-test="more-group">
+              <div id="header">
+                <ytd-guide-entry-renderer id="header-entry" data-test="more"><a id="endpoint" title="More">More</a></ytd-guide-entry-renderer>
+                <button id="expander-collapser-button">v</button>
+              </div>
+              <div id="section-items-wrapper">
+                <div id="section-items">
+                  <ytd-guide-entry-renderer data-test="premium"><a id="endpoint" href="/premium" title="Try Premium for $0">Try Premium for $0</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="yt-music"><a id="endpoint" href="https://music.youtube.com/" title="YouTube Music">YouTube Music</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="kids"><a id="endpoint" href="https://www.youtubekids.com/?source=youtube_web" title="YouTube Kids">YouTube Kids</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="labs"><a id="endpoint" href="/labs" title="YouTube Labs">YouTube Labs</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="movies"><a id="endpoint" href="/feed/storefront?bp=ogUCKAU%3D" title="Movies &amp; TV">Movies &amp; TV</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="explore-music"><a id="endpoint" href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ" title="Music">Music</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="explore-live"><a id="endpoint" href="/channel/UC4R8DWoMoI7CAwX8_LjQHig" title="Live">Live</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="gaming"><a id="endpoint" href="/gaming" title="Gaming">Gaming</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="podcasts"><a id="endpoint" href="/podcasts" title="Podcasts">Podcasts</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="playables"><a id="endpoint" href="/playables" title="Playables">Playables</a></ytd-guide-entry-renderer>
+                  <ytd-guide-entry-renderer data-test="memberships"><a id="endpoint" href="/channel_memberships" title="Memberships">Memberships</a></ytd-guide-entry-renderer>
+                </div>
+              </div>
+            </ytd-guide-collapsible-section-entry-renderer>
+          </div>
+        </ytd-guide-section-renderer>
+        <ytd-guide-section-renderer data-test="sec-subscriptions">
+          <ytd-guide-entry-renderer><a id="endpoint" href="/@somecreator">Some creator</a></ytd-guide-entry-renderer>
+          <ytd-guide-entry-renderer data-test="sub-music-topic"><a id="endpoint" href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ">Music</a></ytd-guide-entry-renderer>
+        </ytd-guide-section-renderer>
+      </div>
+      <div id="footer" data-test="footer"><a href="https://www.youtube.com/about/">About</a> <a href="/t/terms">Terms</a></div>
+    </ytd-guide-renderer>
+  </tp-yt-app-drawer>
+</ytd-app>
+</body>
+</html>
