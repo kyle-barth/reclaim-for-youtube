@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.2 (2026-12-22)
+
+- **Quiet guide now removes the whole "More" group** in YouTube's December menu, as it did with the
+  old Explore and "More from YouTube" sections. The "More" heading, YouTube Labs and Memberships go
+  with the rest, so the menu is just Home, Shorts, Subscriptions and your own sections.
+- The safety guard is wider: no section or group holding Home, Subscriptions, You, History,
+  playlists or Shorts is ever hidden whole. In a layout like that, only the promo entries go.
+- Tests: a guard fixture (a group with a core entry stays) and a live check of the whole-group rule.
+
 ## 1.2.1 (2026-12-18)
 
 - **Fixed: the whole left menu disappeared with Quiet guide on.** YouTube's December guide no longer

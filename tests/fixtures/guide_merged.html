@@ -42,6 +42,15 @@
             </ytd-guide-collapsible-section-entry-renderer>
           </div>
         </ytd-guide-section-renderer>
+        <!-- Guard (hypothetical layout): a group that also holds a core entry is never hidden
+             whole; its promo entries still go one by one. -->
+        <ytd-guide-section-renderer data-test="sec-mixed">
+          <ytd-guide-collapsible-section-entry-renderer data-test="mixed-group">
+            <ytd-guide-entry-renderer id="header-entry"><a id="endpoint" title="You">You</a></ytd-guide-entry-renderer>
+            <ytd-guide-entry-renderer data-test="mixed-playlists"><a id="endpoint" href="/feed/playlists" title="Playlists">Playlists</a></ytd-guide-entry-renderer>
+            <ytd-guide-entry-renderer data-test="mixed-music"><a id="endpoint" href="https://music.youtube.com/" title="YouTube Music">YouTube Music</a></ytd-guide-entry-renderer>
+          </ytd-guide-collapsible-section-entry-renderer>
+        </ytd-guide-section-renderer>
         <ytd-guide-section-renderer data-test="sec-subscriptions">
           <ytd-guide-entry-renderer><a id="endpoint" href="/@somecreator">Some creator</a></ytd-guide-entry-renderer>
           <ytd-guide-entry-renderer data-test="sub-music-topic"><a id="endpoint" href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ">Music</a></ytd-guide-entry-renderer>

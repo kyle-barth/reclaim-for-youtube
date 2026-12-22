@@ -256,21 +256,30 @@ def test_quiet_guide_off(browser):
 MERGED_HIDDEN = ["premium", "yt-music", "kids", "movies", "explore-music", "explore-live", "gaming", "podcasts", "playables"]
 
 
-def test_quiet_guide_merged_layout(browser):
+@pytest.mark.parametrize("shorts", ["contain", "show"])
+def test_quiet_guide_merged_layout(browser, shorts):
     """December 2026 guide: Explore and More-from-YouTube live in a "More" group inside the main
-    section. Only their entries go; the main section, and so the whole menu, stays."""
+    section. The group goes whole (1.2.2: heading, Labs and Memberships too); the main section,
+    and so the whole menu, stays."""
+    browser.set_settings(shorts=shorts)
     browser.open("/?fx=guide_merged")
-    for name in MERGED_HIDDEN:
+    for name in MERGED_HIDDEN + ["more-group", "more", "labs", "memberships"]:
         assert not browser.any_visible(t(name)), name
-    for name in ["sec-main", "home", "shorts", "subs", "more-group", "more", "labs", "memberships",
-                 "sec-subscriptions", "sub-music-topic", "footer"]:
+    for name in ["sec-main", "home", "shorts", "subs", "sec-subscriptions", "sub-music-topic", "footer"]:
         assert browser.all_visible(t(name)), name
+
+
+def test_quiet_guide_never_hides_a_group_with_core_entries(browser):
+    browser.open("/?fx=guide_merged")
+    assert browser.all_visible(t("mixed-group"))
+    assert browser.all_visible(t("mixed-playlists"))
+    assert not browser.any_visible(t("mixed-music")), "promo entries still go one by one"
 
 
 def test_quiet_guide_merged_layout_off(browser):
     browser.set_settings(quietGuide=False)
     browser.open("/?fx=guide_merged")
-    for name in MERGED_HIDDEN:
+    for name in MERGED_HIDDEN + ["more-group", "more", "labs", "memberships", "mixed-music"]:
         assert browser.all_visible(t(name)), name
 
 

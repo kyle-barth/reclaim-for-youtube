@@ -148,6 +148,16 @@ def test_live_quiet_guide(yt):
     assert hidden and not any(hidden)
     for href in ["/", "/feed/subscriptions"]:
         assert yt.all_visible(f'ytd-guide-entry-renderer:has(> a#endpoint[href="{href}"])'), href
+    # Merged layout: a "More" group holding those links goes whole, unless it also holds a core entry.
+    groups = yt.js("""
+      const promo = 'a#endpoint:is([href^="/feed/storefront"], [href^="https://music.youtube.com"])';
+      const core = 'a#endpoint:is([href="/"], [href^="/feed/subscriptions"], [href^="/feed/you"], [href^="/feed/history"])';
+      return [...document.querySelectorAll('ytd-guide-collapsible-section-entry-renderer')]
+        .filter(g => g.querySelector(promo))
+        .map(g => [!!g.querySelector(core), g.checkVisibility()]);
+    """)
+    for has_core, visible in groups:
+        assert visible == has_core, (has_core, visible)
 
 
 def test_canary_audio_track_tags(yt):

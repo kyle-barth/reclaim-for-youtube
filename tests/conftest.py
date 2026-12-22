@@ -90,6 +90,9 @@ def make_driver(addon_dir: Path, profile: str | None = None, block_outside_via: 
     # Allow programmatic play() so the hover-preview test isn't vacuous (blocked play never fires).
     opts.set_preference("media.autoplay.default", 0)
     opts.set_preference("media.autoplay.blocking_policy", 0)
+    # ...but never audibly: live runs autoplay real YouTube videos. Scaling the output to zero
+    # silences every tab while leaving the page's own volume/muted state (and play events) as is.
+    opts.set_preference("media.volume_scale", "0.0")
     # WebDriver may not navigate a content tab to moz-extension:// pages, so extension pages
     # are opened from the privileged browser context, which geckodriver must allow explicitly.
     service = Service(service_args=["--allow-system-access"])
